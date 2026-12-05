@@ -415,6 +415,7 @@ def login():
         if user and check_password_hash(user[1], password):
             session.permanent = True
             session['user_id'] = user[0]
+            notificar_bia_core(session['user_id'])
             return redirect(url_for('login_exito')) 
         else:
             flash("❌ Correo o contraseña incorrecta", "error")
