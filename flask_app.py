@@ -28,6 +28,36 @@ babel = Babel()
 BIA_CORE_URL = os.getenv("BIA_CORE_URL")
 BIA_LINK_API_TOKEN = os.getenv("BIA_LINK_API_TOKEN")
 
+def notificar_bia_core(usuario_id):
+    if not BIA_CORE_URL or not BIA_LINK_API_TOKEN:
+        logging.warning("BIA CORE no está configurado todavía.")
+        return False
+
+    try:
+        respuesta = requests.post(
+            f"{BIA_CORE_URL.rstrip('/')}/api/core/negocio",
+            json={"usuario_id": int(usuario_id)},
+            headers={"X-BIA-TOKEN": BIA_LINK_API_TOKEN},
+            timeout=15
+        )
+
+        respuesta.raise_for_status()
+        resultado = respuesta.json()
+
+        if resultado.get("ok"):
+            logging.info("BIA CORE recibió los datos del negocio.")
+            return True
+
+        logging.warning("BIA CORE no pudo recibir los datos.")
+        return False
+
+    except requests.RequestException as e:
+        logging.error("Error de conexión con BIA CORE: %s", e)
+        return False
+    except (ValueError, TypeError):
+        logging.error("Respuesta inválida de BIA CORE.")
+        return False
+
 def get_locale():
   print(">>> NAVEGADOR MANDA:", request.accept_languages)
   idioma = request.accept_languages.best_match(['es', 'en'])
