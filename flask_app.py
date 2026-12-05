@@ -25,6 +25,9 @@ app.config['BABEL_SUPPORTED_LOCALES'] = ['es', 'en']
 
 babel = Babel()
 
+BIA_CORE_URL = os.getenv("BIA_CORE_URL")
+BIA_LINK_API_TOKEN = os.getenv("BIA_LINK_API_TOKEN")
+
 def get_locale():
   print(">>> NAVEGADOR MANDA:", request.accept_languages)
   idioma = request.accept_languages.best_match(['es', 'en'])
