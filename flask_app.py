@@ -22,12 +22,15 @@ app.config['MAX_CONTENT_LENGTH'] = 8 * 1024 * 1024
 
 @app.route('/robots.txt')
 def robots_txt():
-    contenido = """User-agent: *
-Allow: /
-"""
+    contenido = "User-agent: *\nAllow: /\n"
+
     return app.response_class(
         contenido,
-        mimetype='text/plain'
+        status=200,
+        mimetype='text/plain',
+        headers={
+            "Cache-Control": "public, max-age=300"
+        }
     )
 
 app.config['BABEL_DEFAULT_LOCALE'] = 'es'
