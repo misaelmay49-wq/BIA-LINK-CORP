@@ -29,9 +29,9 @@ def robots_txt():
         status=200,
         mimetype='text/plain',
         headers={
-            "Cache-Control": "public, max-age=300"
+            "Cache-Control": "public, max-age=0, must-revalidate"
         }
-    )
+    )       
 
 app.config['BABEL_DEFAULT_LOCALE'] = 'es'
 app.config['BABEL_SUPPORTED_LOCALES'] = ['es', 'en']
