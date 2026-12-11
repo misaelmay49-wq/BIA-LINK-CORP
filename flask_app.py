@@ -398,6 +398,7 @@ def registro():
             nuevo_user = cursor.fetchone()
             session.permanent = True
             session['user_id'] = nuevo_user[0]
+            notificar_bia_core(session['user_id'])
             
             flash("✅ Usuario registrado. Ya puedes iniciar sesión", "success")
             return redirect(url_for('exito_cuenta'))
